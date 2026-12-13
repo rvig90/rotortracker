@@ -76,6 +76,42 @@ def _product_form(name, die_cast):
     return ProductInputs(name=name, **values)
 
 
+def _v4_die_cast():
+    """V4 die casting, following the "Cost V4" Siri shortcut."""
+    saved = st.session_state.setdefault("costing_saved", {})
+    fields = [("steel", "Steel rate", 0.0), ("scrap", "Scrap rate", 0.0),
+              ("ppl", "PPL", 0.0), ("alu", "Aluminium rate", 100.0)]
+
+    with st.form("v4_die_cast_form"):
+        v = {}
+        for field, label, default in fields:
+            key = f"costing_v4dc_{field}"
+            if key not in st.session_state:
+                st.session_state[key] = saved.get(key, default)
+            v[field] = saved[key] = st.number_input(label, min_value=0.0, key=key)
+        pressed = st.form_submit_button("Calculate")
+
+    if not pressed:
+        return
+    if v["steel"] <= 0:
+        st.warning("Enter the steel rate.")
+        return
+
+    net = v["steel"] - v["scrap"] * 514
+    loose = (net + v["ppl"]) / 130
+    before_alu = (net + v["ppl"] + 1500) / 123
+    die_cast = before_alu + v["alu"]
+
+    a, b = st.columns(2)
+    a.metric("Die cast rate", f"\u20b9{die_cast:,.2f}")
+    b.metric("Loose rate", f"\u20b9{loose:,.2f}")
+    st.caption(
+        f"Net steel = {v['steel']:,.2f} - ({v['scrap']:,.2f} x 514) = {net:,.2f}  \n"
+        f"Loose = ({net:,.2f} + {v['ppl']:,.2f}) / 130 = {loose:,.2f}  \n"
+        f"Die cast = ({net:,.2f} + {v['ppl']:,.2f} + 1500) / 123 + {v['alu']:,.2f} = {die_cast:,.2f}"
+    )
+
+
 def render_costing():
     st.title("💰 Costing")
     st.caption("All amounts in ₹, GST not included. Check the figures before quoting.")
@@ -83,6 +119,9 @@ def render_costing():
     results = []
     for tab, (name, die_cast) in zip(st.tabs([n for n, _ in PRODUCTS]), PRODUCTS):
         with tab:
+            if name == "V4 Aluminium Die Cast":
+                _v4_die_cast()
+                continue
             p = _product_form(name, die_cast)
             if die_cast and (p.aluminium_kg_per_finished_kg <= 0 or p.aluminium_rate <= 0):
                 st.info("Enter the aluminium weight and rate to see the die-cast price.")
