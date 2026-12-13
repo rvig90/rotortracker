@@ -4,12 +4,13 @@ import streamlit as st
 
 from mr_enterprises_costing import ProductInputs, calculate_cost
 
+# You type your own figures. Only the aluminium rate is filled in.
 COMMON = {
-    "steel_sheet_rate": 63.25, "steel_scrap_percent": 55.0, "steel_scrap_rate": 37.0,
-    "conversion_cost": 9.50, "conversion_basis": "input",
-    "aluminium_rate": 0.0, "aluminium_scrap_percent": 0.0, "aluminium_scrap_rate": 0.0,
+    "steel_sheet_rate": 0.0, "steel_scrap_percent": 0.0, "steel_scrap_rate": 0.0,
+    "conversion_cost": 0.0, "conversion_basis": "input",
+    "aluminium_rate": 100.0, "aluminium_scrap_percent": 0.0, "aluminium_scrap_rate": 0.0,
     "die_casting_conversion_per_finished_kg": 0.0, "labour_overheads_per_finished_kg": 0.0,
-    "margin_percent": 15.0, "bundle_weight_kg": 2.66,
+    "margin_percent": 0.0, "bundle_weight_kg": 0.0,
 }
 
 # (name, is die cast)
@@ -85,6 +86,9 @@ def render_costing():
             p = _product_form(name, die_cast)
             if die_cast and (p.aluminium_kg_per_finished_kg <= 0 or p.aluminium_rate <= 0):
                 st.info("Enter the aluminium weight and rate to see the die-cast price.")
+                continue
+            if p.steel_sheet_rate <= 0:
+                st.info("Enter your figures to see the price.")
                 continue
             try:
                 r = calculate_cost(p)
