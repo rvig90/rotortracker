@@ -22,7 +22,7 @@ def calculate_v4(steel, scrap, ppl, die_casting):
 def _costing_form(model):
     saved = st.session_state.setdefault("costing_saved", {})
     fields = [("steel", "Sheet rate (₹ per kg)", 0.0), ("scrap", "Scrap rate (₹ per kg)", 0.0),
-              ("ppl", "PPL", 0.0), ("alu", "Die casting cost", 100.0)]
+              ("ppl", "Cost", 0.0), ("alu", "Die casting cost", 100.0)]
 
     with st.form(f"costing_form_{model}"):
         v = {}
