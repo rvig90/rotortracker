@@ -2,8 +2,17 @@
 import streamlit as st
 
 
-def calculate(steel, scrap, ppl, die_casting):
-    """steel and scrap are rupees per kg. Returns (die cast rate, loose rate)."""
+# ============ V3 FORMULA: change the numbers or lines here ============
+def calculate_v3(steel, scrap, ppl, die_casting):
+    net = steel * 1000 - scrap * 590
+    loose = (net + ppl + 1800) / 400
+    die_cast = (((net + ppl + 1800) / 150) + die_casting)
+    return die_cast, loose
+# ======================= end of V3 formula ============================
+
+
+# V4 formula
+def calculate_v4(steel, scrap, ppl, die_casting):
     net = steel * 1000 - scrap * 514
     loose = (net + ppl + 1500) / 495
     die_cast = (((net + ppl + 1500) / 123) + die_casting) / 130
@@ -33,6 +42,7 @@ def _costing_form(model):
         st.warning("Enter the sheet rate per kg, for example 77.5 (not 77500).")
         return
 
+    calculate = calculate_v3 if model == "V3" else calculate_v4
     die_cast, loose = calculate(v["steel"], v["scrap"], v["ppl"], v["alu"])
     a, b = st.columns(2)
     a.metric("Die cast rate", f"₹{die_cast:,.2f}")
