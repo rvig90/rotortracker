@@ -208,7 +208,12 @@ if st.button("🔄 Sync Now", help="Manually reload data from Google Sheets"):
     load_from_gsheet()
 
 # Sidebar tab switch
-tab_choice = st.sidebar.radio("📊 Choose Tab", ["🔁 Rotor Tracker", "🧰 Clitting + Laminations + Stators", "Invoices"])
+tab_choice = st.sidebar.radio("📊 Choose Tab", ["🔁 Rotor Tracker", "🧰 Clitting + Laminations + Stators", "Invoices", "💰 Costing"])
+
+if tab_choice == "💰 Costing":
+    from costing_tab import render_costing
+    render_costing()
+    st.stop()
 
 if tab_choice == "🔁 Rotor Tracker":
     st.title("🔁 Rotor Tracker")
