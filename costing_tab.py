@@ -99,8 +99,7 @@ def _v4_die_cast():
 
     net = v["steel"] - v["scrap"] * 514
     loose = (net + v["ppl"]) / 130
-    before_alu = (net + v["ppl"] + 1500) / 123
-    die_cast = before_alu + v["alu"]
+    die_cast = (net + v["ppl"] + v["alu"] + 1500) / 123
 
     a, b = st.columns(2)
     a.metric("Die cast rate", f"\u20b9{die_cast:,.2f}")
@@ -108,7 +107,7 @@ def _v4_die_cast():
     st.caption(
         f"Net steel = {v['steel']:,.2f} - ({v['scrap']:,.2f} x 514) = {net:,.2f}  \n"
         f"Loose = ({net:,.2f} + {v['ppl']:,.2f}) / 130 = {loose:,.2f}  \n"
-        f"Die cast = ({net:,.2f} + {v['ppl']:,.2f} + 1500) / 123 + {v['alu']:,.2f} = {die_cast:,.2f}"
+        f"Die cast = ({net:,.2f} + {v['ppl']:,.2f} + {v['alu']:,.2f} + 1500) / 123 = {die_cast:,.2f}"
     )
 
 
