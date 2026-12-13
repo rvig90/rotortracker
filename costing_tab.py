@@ -5,7 +5,7 @@ import streamlit as st
 # ============ V3 FORMULA: change the numbers or lines here ============
 def calculate_v3(steel, scrap, ppl, die_casting):
     net = steel * 1000 - scrap * 590
-    loose = (net + ppl + 1800) / 400
+    loose = (net + ppl + 1800) / 410
     die_cast = (((net + ppl + 1800) / 150) + die_casting)
     return die_cast, loose
 # ======================= end of V3 formula ============================
